@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>予約 | ESPORTS CAFE 5G</title>
+  <link rel='stylesheet' href='common.css'>
+  <style>
+    :root{--bg:#0b0e1a;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.03);
+      --border:rgba(255,255,255,.10);--text:#e6eeff;--muted:#a8b3d1;--accent:#46e0ff;--accent2:#6f7dff}
+    *{box-sizing:border-box}html,body{height:100%}
+    body{margin:0;color:var(--text);
+      background:radial-gradient(1100px 700px at 70% 20%,#1a1230 0%,#0b0e1a 40%,#06070f 100%);
+      font:16px/1.6 "Inter","Noto Sans JP",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI"}
+    a{color:inherit;text-decoration:none}
+    
+    
+    
+    
+    
+    .wrap{max-width:1100px;margin:22px auto;padding:0 20px}
+    .card{border:1px solid var(--border);background:linear-gradient(180deg,var(--panel),var(--panel2));
+      border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+    .title{font-weight:900;letter-spacing:.18em;margin-bottom:10px}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .full{grid-column:1 / -1}
+    label{font-size:12px;color:var(--muted);letter-spacing:.12em}
+    input,select,textarea{width:100%;padding:12px 12px;margin-top:6px;border-radius:12px;border:1px solid var(--border);
+      background:rgba(255,255,255,.04);color:var(--text);outline:none}
+    textarea{min-height:90px;resize:vertical}
+    .actions{display:flex;gap:12px;margin-top:14px}
+    .btn{border:1px solid rgba(122,163,255,.35);border-radius:12px;padding:12px 16px;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0b0e1a;font-weight:900;letter-spacing:.15em;cursor:pointer}
+    .ghost{background:transparent;color:#cfe2ff;border:1px solid var(--border)}
+    @media (max-width:720px){form{grid-template-columns:1fr}}
+  
+/* === Final Standardization (Do-not-change without approval) ================= */
+/* 1) Topbar brand & page titles unified */
+
+/* 2) Panel header/footer spacing */
+.panel-header{ padding:18px !important; }
+.panel-body{ padding:16px !important; }
+/* 3) Buttons base sizing */
+.btn{ font-weight:700; padding:12px 18px; border-radius:16px; }
+/* 4) Inputs harmonized */
+.input{ height:44px; padding:10px 12px; border-radius:12px; }
+/* ========================================================================== */
+
+</style>
+<link rel="stylesheet" href="esports-light.css">
+<style id="force-light-esports">
+  :root { color-scheme: light !important; }
+  html, body, main, header, footer, section, article, aside, nav { background: #ffffff !important; color: #0b1220 !important; }
+  /* defeat dark-mode classes/attributes */
+  html.dark, body.dark, .dark &, [data-theme="dark"] &, [data-theme="dark"] body, html[class*="dark"], body[class*="dark"] {
+    background: #ffffff !important; color: #0b1220 !important;
+  }
+  /* high-specificity neutralization of common containers */
+  body, body#top, body.site, body.page, body[class], #app, #root, .app, .site, .page, .container, .wrapper, .content, .hero, .banner {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  /* neutralize prefers-color-scheme rules indirectly by resetting core tokens */
+  :root, html, body {
+    --bg: #ffffff !important;
+    --background: #ffffff !important;
+    --surface: #ffffff !important;
+    --text: #0b1220 !important;
+    --foreground: #0b1220 !important;
+    --color-text: #0b1220 !important;
+  }
+  /* tables/cards/buttons readable */
+  [class*="card"], [class*="panel"], .card, .panel, .tile, .box, table, th, td { background: #ffffff !important; color: #0b1220 !important; }
+  /* kill pseudo overlays */
+  *::before, *::after { background: transparent !important; }
+</style>
+<link rel="stylesheet" href="esports-premium.css">
+
+<meta name="description" content="予約 | ESPORTS CAFE 5G – eSportsカフェ5Gの公式ページ。料金、設備、予約、キャンペーン情報をご案内します。">
+<meta name="theme-color" content="#070914">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/reserve.html">
+<meta property="og:title" content="予約 | ESPORTS CAFE 5G">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.com/reserve.html">
+<meta property="og:site_name" content="eSports Cafe 5G">
+<meta name="twitter:card" content="summary_large_image">
+
+
+
+
+
+
+
+
+<style id="light-esports-overrides">
+:root{
+  --bg:#f7f8fa;--surface:#ffffff;--surface-2:#f2f4f7;
+  --text:#0c1222;--muted:#6b7280;
+  --primary:#0b62d6;--secondary:#5a21c9;--accent:#06b6d4;
+  --border:rgba(2,6,23,.1);--radius:16px
+}
+html,body{background:var(--bg)!important;color:var(--text)!important}
+body{background-image:none!important}
+body::before,body::after{background:none!important;content:none!important}
+.topbar{background:rgba(255,255,255,.85)!important;border-bottom:1px solid var(--border)!important;backdrop-filter:blur(10px)!important;box-shadow:0 1px 0 rgba(2,6,23,.04)!important}
+section,.section,.hero,.banner,.cta,.features,.pricing,.faq,.footer,.container,.container-fluid{background:transparent!important}
+.card,.panel,.tile,.box,.pricing-card,.feature-card,.stat,.form-card{background:var(--surface)!important;border:1px solid var(--border)!important;box-shadow:0 4px 20px rgba(2,6,23,.06)!important;border-radius:var(--radius)!important}
+input,select,textarea{background:var(--surface)!important;border:1px solid var(--border)!important;color:var(--text)!important}
+
+/* --- Buttons: high-contrast esports style on light background --- */
+button,
+.btn,.button,[class*="btn-"],
+input[type="button"],input[type="submit"],input[type="reset"]{
+  background:linear-gradient(135deg,var(--primary),var(--secondary))!important;
+  color:#fff!important;
+  font-weight:700!important;
+  letter-spacing:.02em!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.25)!important;
+  border:none!important;
+  border-radius:12px!important;
+  padding:.825rem 1.1rem!important;
+  box-shadow:0 6px 18px rgba(13, 62, 214, .25)!important;
+}
+/* Hover/active states to keep contrast while providing feedback */
+button:hover,.btn:hover,.button:hover,[class*="btn-"]:hover,
+input[type="button"]:hover,input[type="submit"]:hover,input[type="reset"]:hover{
+  filter:brightness(.95)!important;
+}
+button:active,.btn:active,.button:active,[class*="btn-"]:active,
+input[type="button"]:active,input[type="submit"]:active,input[type="reset"]:active{
+  filter:brightness(.9)!important;
+  transform:translateY(1px);
+}
+
+/* Outline/Ghost buttons should stay readable on light bg */
+[class*="btn-outline"],.btn--outline,.button--outline,
+[class*="btn-ghost"],.btn--ghost,.button--ghost{
+  background:transparent!important;
+  color:var(--text)!important;
+  border:1px solid var(--border)!important;
+  text-shadow:none!important;
+  box-shadow:none!important;
+}
+
+/* Ensure disabled state remains legible but subdued */
+button:disabled,.btn:disabled,.button:disabled,[class*="btn-"]:disabled,
+input[type="button"]:disabled,input[type="submit"]:disabled,input[type="reset"]:disabled{
+  opacity:.6!important;
+  cursor:not-allowed!important;
+  filter:none!important;
+}
+
+a{color:var(--primary)!important}
+hr{border-color:var(--border)!important}
+[class*="gradient"],.bg-gradient,.backdrop,.gridlines{background:none!important}
+</style>
+
+
+
+<style id="unified-button-style">
+/* Global unified button style (blue→purple gradient, white bold text) */
+button,
+a.button, a.btn, a[class*="btn-"],
+.btn, .button, [class*="btn-"],
+input[type="button"], input[type="submit"], input[type="reset"] {
+  background: linear-gradient(135deg, #1EA3FF, #7A3DFF) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  letter-spacing: .02em !important;
+  border: none !important;
+  border-radius: 14px !important;
+  padding: .85rem 1.3rem !important;
+  box-shadow: 0 6px 18px rgba(122, 61, 255, .30) !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.22) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .5rem !important;
+}
+/* Ensure icons/text inside buttons render crisp and centered */
+button > i, .btn > i, .button > i, [class*="btn-"] > i,
+button > svg, .btn > svg, .button > svg, [class*="btn-"] > svg {
+  width: 1.1em; height: 1.1em; flex: 0 0 auto;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.25));
+  color: #fff !important;
+}
+/* Hover/active feedback; keep high contrast */
+button:hover, .btn:hover, .button:hover, [class*="btn-"]:hover,
+a.button:hover, a.btn:hover, a[class*="btn-"]:hover,
+input[type="button"]:hover, input[type="submit"]:hover, input[type="reset"]:hover {
+  filter: brightness(.97) !important;
+}
+button:active, .btn:active, .button:active, [class*="btn-"]:active,
+a.button:active, a.btn:active, a[class*="btn-"]:active,
+input[type="button"]:active, input[type="submit"]:active, input[type="reset"]:active {
+  transform: translateY(1px);
+  filter: brightness(.92) !important;
+}
+/* Force all "outline/ghost/secondary" variants to use the same unified fill */
+[class*="btn-outline"], .btn--outline, .button--outline,
+[class*="btn-ghost"], .btn--ghost, .button--ghost,
+.btn-secondary, .button-secondary {
+  background: linear-gradient(135deg, #1EA3FF, #7A3DFF) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(122, 61, 255, .30) !important;
+}
+
+/* Respect disabled but keep style consistent */
+button:disabled, .btn:disabled, .button:disabled, [class*="btn-"]:disabled,
+input[type="button"]:disabled, input[type="submit"]:disabled, input[type="reset"]:disabled {
+  opacity: .65 !important;
+  cursor: not-allowed !important;
+}
+</style>
+
+<link href='https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.0/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+  <div class='topbar'>
+  <main id="main-content"><div class='container'>
+    <div class='logo'></div>
+    <div class='brand'>ESPORTSCAFE 5G</div>
+    <div class='lang' id='langBtn'><i class='bx bx-globe'></i> <span id='langText'>EN</span></div>
+  </div>
+</div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="title" id="pageTitle">予約</div>
+      <form id="resvForm" novalidate>
+        <div>
+          <label id="l_area">エリア</label>
+          <select name="area" required>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </div>
+        <div>
+          <label id="l_date">日付</label>
+          <input type="date" name="date" required />
+        </div>
+        <div>
+          <label id="l_time">開始時間</label>
+          <input type="time" name="time" required />
+        </div>
+        <div>
+          <label id="l_hours">利用時間(時間)</label>
+          <select name="hours" required>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <div class="full">
+          <label id="l_seat">座席(任意)</label>
+          <input type="text" name="seat" placeholder="番号があれば入力" />
+        </div>
+        <div class="full">
+          <label id="l_note">メモ(任意)</label>
+          <textarea name="note" placeholder=""></textarea>
+        </div>
+        <div class="actions full">
+          <button class="btn" type="submit" id="submitBtn">予約する</button>
+          <a class="btn ghost" href="member.html" id="backBtn">戻る</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    const JA='ja',EN='en';
+    const SLOGAN_JA='限界を超えろ、勝利はここから';
+    const SLOGAN_EN='Push Your Limits — Victory Starts Here';
+    const get=()=>localStorage.getItem('ec_lang')||JA;
+    const t=(lang,jp,en)=>lang===JA?jp:en;
+    function i18n(){
+      const lang=get();
+      document.getElementById('slogan').textContent=(lang===JA?SLOGAN_JA:SLOGAN_EN);
+      document.getElementById('pageTitle').textContent=t(lang,'予約','Reservation');
+      document.getElementById('l_area').textContent=t(lang,'エリア','Area');
+      document.getElementById('l_date').textContent=t(lang,'日付','Date');
+      document.getElementById('l_time').textContent=t(lang,'開始時間','Start Time');
+      document.getElementById('l_hours').textContent=t(lang,'利用時間(時間)','Hours');
+      document.getElementById('l_seat').textContent=t(lang,'座席(任意)','Seat (optional)');
+      document.getElementById('l_note').textContent=t(lang,'メモ(任意)','Note (optional)');
+      document.getElementById('submitBtn').textContent=t(lang,'予約する','Reserve');
+      document.getElementById('backBtn').textContent=t(lang,'戻る','Back');
+      document.documentElement.lang=lang;
+    }
+    i18n();
+
+    document.getElementById('resvForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(this);
+      const lang = localStorage.getItem('ec_lang') || JA;
+      const ok = fd.get('area') && fd.get('date') && fd.get('time') && fd.get('hours');
+      if(!ok){
+        alert(lang===JA?'未入力の必須項目があります。':'Please fill all required fields.');
+        return;
+      }
+      console.log('[RESERVE] payload', Object.fromEntries(fd.entries()));
+      alert(lang===JA?'仮予約を受け付けました（ダミー）。':'Reservation accepted (demo).');
+    });
+  })();
+  </script>
+<script src="esports-premium.js" defer></script>
+
+
+<script id="dedupe-personal-info-heading">
+(function(){
+  try{
+    var texts = ["個人情報","個人情報 "];
+    function isTargetText(s){ s=(s||"").trim(); return texts.indexOf(s)>=0; }
+    
+    var containers = document.querySelectorAll('section, .section, .card, .panel, .box');
+    containers.forEach(function(c){
+      var items = Array.from(c.querySelectorAll('h1,h2,h3,h4,span,a,div'));
+      
+      var matches = items.filter(function(el){
+        if(el.querySelector('input,select,textarea,button')) return false;
+        var t = (el.textContent||"").trim();
+        return isTargetText(t);
+      });
+      if(matches.length >= 2){
+        
+        matches.sort(function(a,b){ return a.outerHTML.length - b.outerHTML.length; });
+        for(var i=0;i<matches.length-1;i++){
+          
+          if(!/^H[1-6]$/.test(matches[i].tagName)){
+            matches[i].remove();
+          }
+        }
+      }
+    });
+  }catch(e){}
+})();
+</script>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-left">
+      <div class="company">运营会社株式会社ＥＳＰＯＲＴＳ ＴＥＣＨ（Esports Technology Corporation）</div>
+      <div class="copyright">© 2025 Esports Technology Corporation. All rights reserved.</div>
+    </div>
+    <nav class="foot-nav">
+      <a href="terms.html" data-i18n="terms">利用規約</a>
+      <span class="dot">·</span>
+      <a href="privacy.html" data-i18n="privacy">プライバシーポリシー</a>
+    </nav>
+  </div>
+</footer>
+
+  <script src='i18n.js'></script>
+</body>
+</html>

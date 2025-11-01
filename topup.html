@@ -1,0 +1,372 @@
+<!doctype html><html lang='ja'><head><title>TOP UP</title>
+<meta charset='utf-8'/>
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<link href='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;800&family=Orbitron:wght@500;700;900&display=swap' rel='stylesheet'>
+<link href='https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.0/css/boxicons.min.css' rel='stylesheet'>
+<style>
+:root{--txt:#eaf3ff;--muted:#9fb3ffcc;--primary:#2bd8ff;--secondary:#7a00ff;--accent:#ff2bd6;--radius:22px}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;color:var(--txt);font-family:'Noto Sans JP',system-ui;background:radial-gradient(1100px 700px at 10% 10%, rgba(43,216,255,.18), transparent 60%),radial-gradient(900px 600px at 90% 20%, rgba(255,43,214,.12), transparent 60%),radial-gradient(1000px 800px at 60% 90%, rgba(122,0,255,.18), transparent 60%),linear-gradient(180deg,#05060a 0%,#070914 60%,#05060a 100%);overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:screen;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.03) 0 2px,rgba(0,0,0,0) 2px 4px)}
+
+
+
+
+
+.shell{display:grid;place-items:center;min-height:calc(100vh - 64px);padding:22px}
+.panel{width:min(980px,96vw);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.panel-header{padding:18px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between}
+.panel-title{font:900 16px/1 'Orbitron';letter-spacing:.18em}
+.panel-body{padding:18px}
+.row{display:grid;gap:8px;margin-bottom:12px}
+.label{opacity:.85}
+.input,select{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:var(--txt);outline:none}
+.input:focus{box-shadow:0 0 0 2px rgba(43,216,255,.45),inset 0 0 0 1px rgba(255,255,255,.1);border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(90deg,var(--primary),#76f5ff);color:#031016;font-family:'Orbitron';font-weight:800;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.btn.secondary{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:var(--txt)}
+.grid{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:900px){.cols2{grid-template-columns:1fr 1fr}}
+.section-title{margin:6px 0 10px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.radio{display:flex;gap:10px;flex-wrap:wrap}
+.radio label{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));cursor:pointer}
+.hint{color:var(--muted);font-size:13px}
+.err{border-color:#ff6b6b !important; box-shadow:0 0 0 2px rgba(255,107,107,.35) !important}
+/* modal */
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(3,7,20,.6);backdrop-filter:blur(6px);z-index:1000}
+.modal.show{display:grid}
+.modal-card{width:min(520px,92vw);border-radius:20px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:0 18px 60px rgba(0,0,0,.55)}
+.modal-head{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center}
+.modal-body{padding:16px}
+
+/* === Final Standardization (Do-not-change without approval) ================= */
+/* 1) Topbar brand & page titles unified */
+
+/* 2) Panel header/footer spacing */
+.panel-header{ padding:18px !important; }
+.panel-body{ padding:16px !important; }
+/* 3) Buttons base sizing */
+.btn{ font-weight:700; padding:12px 18px; border-radius:16px; }
+/* 4) Inputs harmonized */
+.input{ height:44px; padding:10px 12px; border-radius:12px; }
+/* ========================================================================== */
+
+</style>
+
+  <link rel='stylesheet' href='responsive.css'>
+
+  <link rel='stylesheet' href='common.css'>
+<link rel="stylesheet" href="esports-light.css">
+<style id="force-light-esports">
+  :root { color-scheme: light !important; }
+  html, body, main, header, footer, section, article, aside, nav { background: #ffffff !important; color: #0b1220 !important; }
+  /* defeat dark-mode classes/attributes */
+  html.dark, body.dark, .dark &, [data-theme="dark"] &, [data-theme="dark"] body, html[class*="dark"], body[class*="dark"] {
+    background: #ffffff !important; color: #0b1220 !important;
+  }
+  /* high-specificity neutralization of common containers */
+  body, body#top, body.site, body.page, body[class], #app, #root, .app, .site, .page, .container, .wrapper, .content, .hero, .banner {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  /* neutralize prefers-color-scheme rules indirectly by resetting core tokens */
+  :root, html, body {
+    --bg: #ffffff !important;
+    --background: #ffffff !important;
+    --surface: #ffffff !important;
+    --text: #0b1220 !important;
+    --foreground: #0b1220 !important;
+    --color-text: #0b1220 !important;
+  }
+  /* tables/cards/buttons readable */
+  [class*="card"], [class*="panel"], .card, .panel, .tile, .box, table, th, td { background: #ffffff !important; color: #0b1220 !important; }
+  /* kill pseudo overlays */
+  *::before, *::after { background: transparent !important; }
+</style>
+<link rel="stylesheet" href="esports-premium.css">
+
+<meta name="description" content="TOP UP – eSportsカフェ5Gの公式ページ。料金、設備、予約、キャンペーン情報をご案内します。">
+<meta name="theme-color" content="#070914">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/topup.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<meta property="og:title" content="TOP UP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.com/topup.html">
+<meta property="og:site_name" content="eSports Cafe 5G">
+<meta name="twitter:card" content="summary_large_image">
+
+
+
+
+
+
+
+
+<style id="light-esports-overrides">
+:root{
+  --bg:#f7f8fa;--surface:#ffffff;--surface-2:#f2f4f7;
+  --text:#0c1222;--muted:#6b7280;
+  --primary:#0b62d6;--secondary:#5a21c9;--accent:#06b6d4;
+  --border:rgba(2,6,23,.1);--radius:16px
+}
+html,body{background:var(--bg)!important;color:var(--text)!important}
+body{background-image:none!important}
+body::before,body::after{background:none!important;content:none!important}
+.topbar{background:rgba(255,255,255,.85)!important;border-bottom:1px solid var(--border)!important;backdrop-filter:blur(10px)!important;box-shadow:0 1px 0 rgba(2,6,23,.04)!important}
+section,.section,.hero,.banner,.cta,.features,.pricing,.faq,.footer,.container,.container-fluid{background:transparent!important}
+.card,.panel,.tile,.box,.pricing-card,.feature-card,.stat,.form-card{background:var(--surface)!important;border:1px solid var(--border)!important;box-shadow:0 4px 20px rgba(2,6,23,.06)!important;border-radius:var(--radius)!important}
+input,select,textarea{background:var(--surface)!important;border:1px solid var(--border)!important;color:var(--text)!important}
+
+/* --- Buttons: high-contrast esports style on light background --- */
+button,
+.btn,.button,[class*="btn-"],
+input[type="button"],input[type="submit"],input[type="reset"]{
+  background:linear-gradient(135deg,var(--primary),var(--secondary))!important;
+  color:#fff!important;
+  font-weight:700!important;
+  letter-spacing:.02em!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.25)!important;
+  border:none!important;
+  border-radius:12px!important;
+  padding:.825rem 1.1rem!important;
+  box-shadow:0 6px 18px rgba(13, 62, 214, .25)!important;
+}
+/* Hover/active states to keep contrast while providing feedback */
+button:hover,.btn:hover,.button:hover,[class*="btn-"]:hover,
+input[type="button"]:hover,input[type="submit"]:hover,input[type="reset"]:hover{
+  filter:brightness(.95)!important;
+}
+button:active,.btn:active,.button:active,[class*="btn-"]:active,
+input[type="button"]:active,input[type="submit"]:active,input[type="reset"]:active{
+  filter:brightness(.9)!important;
+  transform:translateY(1px);
+}
+
+/* Outline/Ghost buttons should stay readable on light bg */
+[class*="btn-outline"],.btn--outline,.button--outline,
+[class*="btn-ghost"],.btn--ghost,.button--ghost{
+  background:transparent!important;
+  color:var(--text)!important;
+  border:1px solid var(--border)!important;
+  text-shadow:none!important;
+  box-shadow:none!important;
+}
+
+/* Ensure disabled state remains legible but subdued */
+button:disabled,.btn:disabled,.button:disabled,[class*="btn-"]:disabled,
+input[type="button"]:disabled,input[type="submit"]:disabled,input[type="reset"]:disabled{
+  opacity:.6!important;
+  cursor:not-allowed!important;
+  filter:none!important;
+}
+
+a{color:var(--primary)!important}
+hr{border-color:var(--border)!important}
+[class*="gradient"],.bg-gradient,.backdrop,.gridlines{background:none!important}
+</style>
+
+
+
+<style id="unified-button-style">
+/* Global unified button style (blue→purple gradient, white bold text) */
+button,
+a.button, a.btn, a[class*="btn-"],
+.btn, .button, [class*="btn-"],
+input[type="button"], input[type="submit"], input[type="reset"] {
+  background: linear-gradient(135deg, #1EA3FF, #7A3DFF) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  letter-spacing: .02em !important;
+  border: none !important;
+  border-radius: 14px !important;
+  padding: .85rem 1.3rem !important;
+  box-shadow: 0 6px 18px rgba(122, 61, 255, .30) !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.22) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .5rem !important;
+}
+/* Ensure icons/text inside buttons render crisp and centered */
+button > i, .btn > i, .button > i, [class*="btn-"] > i,
+button > svg, .btn > svg, .button > svg, [class*="btn-"] > svg {
+  width: 1.1em; height: 1.1em; flex: 0 0 auto;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.25));
+  color: #fff !important;
+}
+/* Hover/active feedback; keep high contrast */
+button:hover, .btn:hover, .button:hover, [class*="btn-"]:hover,
+a.button:hover, a.btn:hover, a[class*="btn-"]:hover,
+input[type="button"]:hover, input[type="submit"]:hover, input[type="reset"]:hover {
+  filter: brightness(.97) !important;
+}
+button:active, .btn:active, .button:active, [class*="btn-"]:active,
+a.button:active, a.btn:active, a[class*="btn-"]:active,
+input[type="button"]:active, input[type="submit"]:active, input[type="reset"]:active {
+  transform: translateY(1px);
+  filter: brightness(.92) !important;
+}
+/* Force all "outline/ghost/secondary" variants to use the same unified fill */
+[class*="btn-outline"], .btn--outline, .button--outline,
+[class*="btn-ghost"], .btn--ghost, .button--ghost,
+.btn-secondary, .button-secondary {
+  background: linear-gradient(135deg, #1EA3FF, #7A3DFF) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(122, 61, 255, .30) !important;
+}
+
+/* Respect disabled but keep style consistent */
+button:disabled, .btn:disabled, .button:disabled, [class*="btn-"]:disabled,
+input[type="button"]:disabled, input[type="submit"]:disabled, input[type="reset"]:disabled {
+  opacity: .65 !important;
+  cursor: not-allowed !important;
+}
+</style>
+
+</head><body>
+
+<header class='topbar'>
+  <main id="main-content"><div class='container'>
+    <div class='logo'></div>
+    <div class='brand'>ESPORTSCAFE 5G</div>
+    <div class='lang' id='langBtn'><i class='bx bx-globe'></i> <span id='langText'>EN</span></div>
+  </div>
+</header>
+
+<div class='shell'><section class='panel' style='width:min(760px,96vw)'>
+  <div class='panel-header'><div class='panel-title'>TOP UP</div></div>
+  <div class='panel-body'>
+    <div class='row'><div class='label' data-i18n='balance'>Balance</div><div style='font-family:Orbitron;font-size:28px' id='bal'>0 円</div></div>
+    <div class='label'>Amount</div>
+    <div class='grid cols2' id='presets'><button class='btn secondary' data-amt='1000'>¥1,000</button><button class='btn secondary' data-amt='3000'>¥3,000</button><button class='btn secondary' data-amt='5000'>¥5,000</button><button class='btn secondary' data-amt='10000'>¥10,000</button><button class='btn secondary' data-amt='20000'>¥20,000</button><button class='btn secondary' data-amt='50000'>¥50,000</button></div>
+    <div class='two' style='margin-top:10px'><div><div class='label'>Custom</div><input class='input' id='amt' placeholder='¥'></div><div><div class='label'>Payment</div><select class='input' id='pm'><option>Card</option><option>PayPay</option><option>Alipay</option><option>WeChat Pay</option></select></div></div>
+    <div style='margin-top:12px;display:flex;gap:10px;flex-wrap:wrap'><button class='btn' id='payBtn'><i class='bx bx-shield'></i> Pay</button><a class='btn secondary' href='member.html' data-i18n='back'>Back</a></div>
+  </div>
+</section></div>
+
+<script>
+function toast(m){const e=document.createElement('div');e.textContent=m;Object.assign(e.style,{position:'fixed',left:'50%',top:'18px',transform:'translateX(-50%)',zIndex:9999,padding:'12px 16px',borderRadius:'12px',fontWeight:'700',background:'linear-gradient(90deg, rgba(43,216,255,.25), rgba(122,0,255,.25))',border:'1px solid rgba(255,255,255,.18)',color:'#fff'});document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}
+const S={k:'ec_u',b:'ec_b',p:'ec_profile',l:'ec_lang'};
+function getUser(){try{return JSON.parse(localStorage.getItem(S.k))}catch(_){return null}}
+function setUser(v){localStorage.setItem(S.k,JSON.stringify(v))}
+function getProfile(){try{return JSON.parse(localStorage.getItem(S.p))||{}}catch(_){return {}}}
+function setProfile(v){localStorage.setItem(S.p,JSON.stringify(v))}
+function getBal(){return Number(localStorage.getItem(S.b)||0)}function setBal(v){localStorage.setItem(S.b,String(v))}
+function isEmail(x){return /^[\w.!#$%&'*+/=?^`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(x)}
+function normalizePhone(x){return (x||'').replace(/[^0-9]/g,'')}
+function isJPPhone(x){const d=normalizePhone(x);return /^0\d{9,10}$/.test(d)}
+
+
+const I18N={
+  en:{
+    title_login:'LOGIN', title_signup:'SIGN UP', title_member:'DASHBOARD', title_profile:'PROFILE',
+    ultra:'限界を超えろ、勝利はここから',
+    account_or_email:'Account / Email', password:'Password', remember:'Remember me', login:'Login', signup:'Sign up',
+    forgot_pwd:'Forgot password', forgot_acc:'Forgot account',
+    balance:'Balance', charge:'Top Up', profile:'Profile', status:'Status', rank_bronze:'Member Rank: BRONZE', valid:'Valid until: —',
+    quick:'Quick Booking', area:'Area', start:'Start', duration:'Duration', reserve:'Reserve',
+    email:'Email', phone:'Phone number', birthday:'Birthday', name_family:'Name (Family name)', kana:'Furigana',
+    gender:'Gender', male:'Male', female:'Female', other:'Other',
+    zip:'Postal code', address:'Address', auto_addr:'Auto Fill Address', back:'Back', save:'Save',
+    change:'Change', new_email:'New email', new_phone:'New phone', code:'Verification code', send_code:'Send Code', confirm_update:'Confirm & Update',
+    jp_phone_tip:'Enter a Japanese mobile number', email_invalid:'Invalid email format',
+    sent:'Code sent. Please check.', updated:'Updated', check_inputs:'Please complete inputs',
+    pwd_recover:'Recover Password', acct_input:'Account (email or phone)',
+    method:'Send to', by_email:'Email', by_sms:'SMS', verify:'Verify', returned:'Back to login',
+    lookup_acc:'Lookup Account', optional:'(optional)', send_info:'Send account info', sent_mail:'Sent. Please check your email.',
+    addr_obtained:'Address fetched', addr_not_found:'Address not found', addr_failed:'Fetch failed', zip_tip:'Enter 7-digit postal code'
+  },
+  ja:{
+    title_login:'LOGIN', title_signup:'SIGN UP', title_member:'DASHBOARD', title_profile:'個人情報',
+    ultra:'限界を超えろ、勝利はここから',
+    account_or_email:'アカウント / メール', password:'パスワード', remember:'ログイン情報を記憶', login:'ログイン', signup:'新規登録',
+    forgot_pwd:'パスワードをお忘れの場合', forgot_acc:'アカウントを忘れた場合',
+    balance:'残高', charge:'チャージ', profile:'個人情報', status:'ステータス', rank_bronze:'会員ランク：BRONZE', valid:'有効期限：—',
+    quick:'クイック予約', area:'エリア', start:'開始', duration:'時間', reserve:'予約する',
+    email:'メールアドレス', phone:'電話番号', birthday:'生年月日', name_family:'氏名 (Family name)', kana:'フリガナ',
+    gender:'性別', male:'男 (Male)', female:'女 (Female)', other:'その他 (Other)',
+    zip:'郵便番号', address:'ご住所', auto_addr:'住所自動入力', back:'戻る', save:'保存',
+    change:'変更', new_email:'新しいメール', new_phone:'新しい電話番号', code:'認証コード', send_code:'コード送信', confirm_update:'確認して更新',
+    jp_phone_tip:'日本の携帯番号を入力', email_invalid:'メールの形式が正しくありません',
+    sent:'送信しました。コードを入力してください。', updated:'更新しました', check_inputs:'入力を確認',
+    pwd_recover:'パスワードを取り戻す', acct_input:'アカウント（メールまたは電話）',
+    method:'コード送信先', by_email:'メール', by_sms:'SMS', verify:'確認', returned:'戻る',
+    lookup_acc:'アカウントを照会する', optional:'（未入力でも可）', send_info:'アカウント情報を送信する', sent_mail:'送信しました。メールをご確認ください。',
+    addr_obtained:'住所を取得しました', addr_not_found:'住所が見つかりません', addr_failed:'取得に失敗しました', zip_tip:'7桁の郵便番号を入力'
+  }
+};
+let LANG = localStorage.getItem(S.l) || 'ja';
+function t(k){return (I18N[LANG]&&I18N[LANG][k])||k}
+function applyI18N(root=document){root.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n'); el.textContent=t(k)});
+  
+  root.querySelectorAll('[data-ph]').forEach(el=>{const k=el.getAttribute('data-ph'); el.setAttribute('placeholder', t(k));});
+  
+  root.querySelectorAll('option[data-i18n]').forEach(el=>{el.textContent=t(el.getAttribute('data-i18n'));});
+  
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('langText').textContent = (LANG==='ja'?'EN':'日本語');
+  applyI18N();
+  document.getElementById('langBtn').onclick=()=>{LANG = (LANG==='ja'?'en':'ja'); localStorage.setItem(S.l, LANG); document.getElementById('langText').textContent = (LANG==='ja'?'EN':'日本語'); applyI18N();};
+});
+</script>
+
+<script>
+document.getElementById('bal').textContent=getBal().toLocaleString()+' 円';
+[...document.querySelectorAll('#presets .btn')].forEach(b=>b.onclick=()=>{document.getElementById('amt').value=b.dataset.amt});
+document.getElementById('payBtn').onclick=()=>{const a=Number(document.getElementById('amt').value||0);if(a<=0){toast(t('check_inputs'));return;}setBal(getBal()+a);location.href='member.html'};
+</script>
+<script src='unify.js'></script defer>
+<script src="esports-premium.js" defer></script>
+
+
+<script id="dedupe-personal-info-heading">
+(function(){
+  try{
+    var texts = ["個人情報","個人情報 "];
+    function isTargetText(s){ s=(s||"").trim(); return texts.indexOf(s)>=0; }
+    
+    var containers = document.querySelectorAll('section, .section, .card, .panel, .box');
+    containers.forEach(function(c){
+      var items = Array.from(c.querySelectorAll('h1,h2,h3,h4,span,a,div'));
+      
+      var matches = items.filter(function(el){
+        if(el.querySelector('input,select,textarea,button')) return false;
+        var t = (el.textContent||"").trim();
+        return isTargetText(t);
+      });
+      if(matches.length >= 2){
+        
+        matches.sort(function(a,b){ return a.outerHTML.length - b.outerHTML.length; });
+        for(var i=0;i<matches.length-1;i++){
+          
+          if(!/^H[1-6]$/.test(matches[i].tagName)){
+            matches[i].remove();
+          }
+        }
+      }
+    });
+  }catch(e){}
+})();
+</script>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-left">
+      <div class="company">运营会社株式会社ＥＳＰＯＲＴＳ ＴＥＣＨ（Esports Technology Corporation）</div>
+      <div class="copyright">© 2025 Esports Technology Corporation. All rights reserved.</div>
+    </div>
+    <nav class="foot-nav">
+      <a href="terms.html" data-i18n="terms">利用規約</a>
+      <span class="dot">·</span>
+      <a href="privacy.html" data-i18n="privacy">プライバシーポリシー</a>
+    </nav>
+  </div>
+</footer>
+
+  <script src='i18n.js'></script>
+</body></html>
